@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Timetable System - Admin & Student Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span> Dark Mode
+    </button>
+
+    <div class="header">
+        <h1>Smart Timetable System</h1>
+        <p>Intelligent Scheduling for Educational Institutions</p>
+    </div>
+
+    <div class="container">
+        <div class="nav" id="navigation">
+            <button onclick="showPage('login')">Admin Login</button>
+            <button onclick="showPage('student')">Student View</button>
+        </div>
+
+        <div id="login" class="page active">
+            <div class="login-box">
+                <h2>Admin Login</h2>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="adminEmail" placeholder="admin@college.edu">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter password">
+                </div>
+                <button class="btn" onclick="adminLogin()">Login</button>
+                <div id="loginError" class="error-message" style="display: none;"></div>
+                <p style="margin-top: 20px; color: #666; font-size: 14px;">
+                    Demo: Create account in Firebase Console
+                </p>
+            </div>
+        </div>
+
+        <div id="admin" class="page">
+            <div class="admin-header">
+                <div class="header-left">
+                    <h2>Admin Control Panel</h2>
+                    <p class="welcome-text">Welcome back, <span id="adminNameDisplay">Administrator</span></p>
+                    <p class="current-date" id="currentDate"></p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-icon-only" onclick="refreshDashboard()" title="Refresh">
+                        <span>🔄</span>
+                    </button>
+                    <button class="btn btn-secondary logout-btn" onclick="logout()">
+                        <span>🚪</span> Logout
+                    </button>
+                </div>
+            </div>
+
+            <div id="dashboardView" class="dashboard-view">
+                <div class="quick-stats-row">
+                    <div class="quick-stat-card stat-primary">
+                        <div class="stat-content">
+                            <div class="stat-icon-circle">🏫</div>
+                            <div class="stat-details">
+                                <h3 id="totalDepartments">6</h3>
+                                <p>Active Departments</p>
+                                <span class="stat-trend">↗ All systems operational</span>
+                            </div>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <div class="quick-stat-card stat-success">
+                        <div class="stat-content">
+                            <div class="stat-icon-circle">✅</div>
+                            <div class="stat-details">
+                                <h3 id="activeTimetables">3</h3>
+                                <p>Active Timetables</p>
+                                <span class="stat-trend">↗ 50% completion</span>
+                            </div>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 50%"></div>
+                        </div>
+                    </div>
+
+                    <div class="quick-stat-card stat-warning">
+                        <div class="stat-content">
+                            <div class="stat-icon-circle">⏳</div>
+                            <div class="stat-details">
+                                <h3 id="pendingTimetables">3</h3>
+                                <p>Pending Timetables</p>
+                                <span class="stat-trend">→ Action required</span>
+                            </div>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 30%"></div>
+                        </div>
+                    </div>
+
+                    <div class="quick-stat-card stat-info">
+                        <div class="stat-content">
+                            <div class="stat-icon-circle">👥</div>
+                            <div class="stat-details">
+                                <h3 id="totalTeachers">52</h3>
+                                <p>Total Faculty</p>
+                                <span class="stat-trend">↗ +2 this month</span>
+                            </div>
+                        </div>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="departments-modern-section">
+                    <div class="section-header">
+                        <h3>Department Management</h3>
+                        <div class="section-actions">
+                            <button class="btn-filter active" onclick="filterDepts('all')">All</button>
+                            <button class="btn-filter" onclick="filterDepts('active')">Active</button>
+                            <button class="btn-filter" onclick="filterDepts('pending')">Pending</button>
+                        </div>
+                    </div>
+
+                    <div class="departments-modern-grid">
+                        <div class="modern-dept-card dept-cse" data-status="active">
+                            <div class="dept-card-header">
+                                <div class="dept-icon">💻</div>
+                                <div class="dept-badge">CSE</div>
+                            </div>
+                            <div class="dept-card-body">
+                                <h4>Computer Science & Engineering</h4>
+                                <p class="dept-description">Advanced computing and software development</p>
+                                
+                                <div class="dept-metrics">
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🏫</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">12</span>
+                                            <span class="metric-label">Teachers</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">🏢</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">8</span>
+                                            <span class="metric-label">Rooms</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">📚</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">15</span>
+                                            <span class="metric-label">Subjects</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🎓</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">240</span>
+                                            <span class="metric-label">Students</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="dept-card-footer">
+                                    <span class="status-pill status-active">
+                                        <span class="status-dot"></span>
+                                        Timetable Active
+                                    </span>
+                                    <button class="btn-action" onclick="manageDepartment('CSE')">
+                                        Manage →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modern-dept-card dept-it" data-status="pending">
+                            <div class="dept-card-header">
+                                <div class="dept-icon">🖥️</div>
+                                <div class="dept-badge">IT</div>
+                            </div>
+                            <div class="dept-card-body">
+                                <h4>Information Technology</h4>
+                                <p class="dept-description">Network systems and IT infrastructure</p>
+                                
+                                <div class="dept-metrics">
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🏫</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">10</span>
+                                            <span class="metric-label">Teachers</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">🏢</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">6</span>
+                                            <span class="metric-label">Rooms</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">📚</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">12</span>
+                                            <span class="metric-label">Subjects</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🎓</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">180</span>
+                                            <span class="metric-label">Students</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="dept-card-footer">
+                                    <span class="status-pill status-pending">
+                                        <span class="status-dot"></span>
+                                        No Timetable
+                                    </span>
+                                    <button class="btn-action" onclick="manageDepartment('IT')">
+                                        Manage →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modern-dept-card dept-ece" data-status="active">
+                            <div class="dept-card-header">
+                                <div class="dept-icon">📡</div>
+                                <div class="dept-badge">ECE</div>
+                            </div>
+                            <div class="dept-card-body">
+                                <h4>Electronics & Communication</h4>
+                                <p class="dept-description">Communication systems and electronics</p>
+                                
+                                <div class="dept-metrics">
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🏫</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">9</span>
+                                            <span class="metric-label">Teachers</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">🏢</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">5</span>
+                                            <span class="metric-label">Rooms</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">📚</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">14</span>
+                                            <span class="metric-label">Subjects</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🎓</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">160</span>
+                                            <span class="metric-label">Students</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="dept-card-footer">
+                                    <span class="status-pill status-active">
+                                        <span class="status-dot"></span>
+                                        Timetable Active
+                                    </span>
+                                    <button class="btn-action" onclick="manageDepartment('ECE')">
+                                        Manage →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modern-dept-card dept-eee" data-status="pending">
+                            <div class="dept-card-header">
+                                <div class="dept-icon">⚡</div>
+                                <div class="dept-badge">EEE</div>
+                            </div>
+                            <div class="dept-card-body">
+                                <h4>Electrical & Electronics</h4>
+                                <p class="dept-description">Power systems and electrical engineering</p>
+                                
+                                <div class="dept-metrics">
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🏫</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">8</span>
+                                            <span class="metric-label">Teachers</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">🏢</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">5</span>
+                                            <span class="metric-label">Rooms</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">📚</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">13</span>
+                                            <span class="metric-label">Subjects</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🎓</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">140</span>
+                                            <span class="metric-label">Students</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="dept-card-footer">
+                                    <span class="status-pill status-pending">
+                                        <span class="status-dot"></span>
+                                        No Timetable
+                                    </span>
+                                    <button class="btn-action" onclick="manageDepartment('EEE')">
+                                        Manage →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modern-dept-card dept-mech" data-status="pending">
+                            <div class="dept-card-header">
+                                <div class="dept-icon">⚙️</div>
+                                <div class="dept-badge">MECH</div>
+                            </div>
+                            <div class="dept-card-body">
+                                <h4>Mechanical Engineering</h4>
+                                <p class="dept-description">Manufacturing and mechanical systems</p>
+                                
+                                <div class="dept-metrics">
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🏫</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">7</span>
+                                            <span class="metric-label">Teachers</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">🏢</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">4</span>
+                                            <span class="metric-label">Rooms</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">📚</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">11</span>
+                                            <span class="metric-label">Subjects</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🎓</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">120</span>
+                                            <span class="metric-label">Students</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="dept-card-footer">
+                                    <span class="status-pill status-pending">
+                                        <span class="status-dot"></span>
+                                        No Timetable
+                                    </span>
+                                    <button class="btn-action" onclick="manageDepartment('MECH')">
+                                        Manage →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modern-dept-card dept-civil" data-status="active">
+                            <div class="dept-card-header">
+                                <div class="dept-icon">🏗️</div>
+                                <div class="dept-badge">CIVIL</div>
+                            </div>
+                            <div class="dept-card-body">
+                                <h4>Civil Engineering</h4>
+                                <p class="dept-description">Construction and infrastructure design</p>
+                                
+                                <div class="dept-metrics">
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🏫</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">6</span>
+                                            <span class="metric-label">Teachers</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">🏢</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">4</span>
+                                            <span class="metric-label">Rooms</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">📚</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">10</span>
+                                            <span class="metric-label">Subjects</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-icon">👨‍🎓</span>
+                                        <div class="metric-info">
+                                            <span class="metric-value">100</span>
+                                            <span class="metric-label">Students</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="dept-card-footer">
+                                    <span class="status-pill status-active">
+                                        <span class="status-dot"></span>
+                                        Timetable Active
+                                    </span>
+                                    <button class="btn-action" onclick="manageDepartment('CIVIL')">
+                                        Manage →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-action-button" onclick="startTimetableCreation()">
+                    <span class="fab-icon">➕</span>
+                    <span class="fab-text">Create Timetable</span>
+                </div>
+            </div>
+
+            <div id="timetableCreationView" class="timetable-creation-view" style="display: none;">
+                <button class="btn btn-back" onclick="backToDashboard()">← Back to Dashboard</button>
+            
+            <div class="steps">
+                <div class="step active" id="step-1">
+                    <div class="step-number">1</div>
+                    <div>Department</div>
+                </div>
+                <div class="step" id="step-2">
+                    <div class="step-number">2</div>
+                    <div>Infrastructure</div>
+                </div>
+                <div class="step" id="step-3">
+                    <div class="step-number">3</div>
+                    <div>Subjects</div>
+                </div>
+                <div class="step" id="step-4">
+                    <div class="step-number">4</div>
+                    <div>Week Selection</div>
+                </div>
+                <div class="step" id="step-5">
+                    <div class="step-number">5</div>
+                    <div>Generate</div>
+                </div>
+                <div class="step" id="step-6">
+                    <div class="step-number">6</div>
+                    <div>Release</div>
+                </div>
+            </div>
+
+            <div id="step1-content" class="step-content">
+                <div class="info-box">
+                    <strong>Step 1:</strong> Select the department for which you want to create the timetable
+                </div>
+                <div class="input-group">
+                    <label>Select Department</label>
+                    <select id="department">
+                        <option value="">-- Choose Department --</option>
+                        <option value="CSE">Computer Science & Engineering</option>
+                        <option value="IT">Information Technology</option>
+                        <option value="ECE">Electronics & Communication</option>
+                        <option value="EEE">Electrical & Electronics</option>
+                        <option value="MECH">Mechanical Engineering</option>
+                        <option value="CIVIL">Civil Engineering</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="nextStep(2)">Next: Infrastructure Setup</button>
+            </div>
+
+            <div id="step2-content" class="step-content" style="display: none;">
+                <div class="info-box">
+                    <strong>Step 2:</strong> Enter available infrastructure details
+                </div>
+                <div class="input-group">
+                    <label>Number of Available Rooms</label>
+                    <input type="number" id="numRooms" min="1" value="5" placeholder="e.g., 5">
+                </div>
+                <div class="input-group">
+                    <label>Number of Teachers</label>
+                    <input type="number" id="numTeachers" min="1" value="10" placeholder="e.g., 10">
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="nextStep(1)">Previous</button>
+                    <button class="btn" onclick="nextStep(3)">Next: Add Subjects</button>
+                </div>
+            </div>
+
+            <div id="step3-content" class="step-content" style="display: none;">
+                <div class="info-box">
+                    <strong>Step 3:</strong> Add subjects. Priority subjects will be scheduled first!
+                </div>
+                
+                <div class="subject-section">
+                    <h3>Priority Subjects</h3>
+                    <div class="input-group">
+                        <label>Subject Name</label>
+                        <input type="text" id="prioritySubject" placeholder="e.g., Data Structures">
+                    </div>
+                    <div class="input-group">
+                        <label>Teacher Name</label>
+                        <input type="text" id="priorityTeacher" placeholder="e.g., Dr. Smith">
+                    </div>
+                    <div class="input-group">
+                        <label>Classes per Week</label>
+                        <input type="number" id="priorityClasses" min="1" max="10" value="4" placeholder="e.g., 4">
+                        <small style="color: #666;">How many classes per week for this subject</small>
+                    </div>
+                    <button class="btn btn-success" onclick="addSubject('priority')">Add Priority Subject</button>
+                    <ul class="subject-list" id="priorityList"></ul>
+                </div>
+
+                <div class="subject-section">
+                    <h3>Normal Subjects</h3>
+                    <div class="input-group">
+                        <label>Subject Name</label>
+                        <input type="text" id="normalSubject" placeholder="e.g., Database Systems">
+                    </div>
+                    <div class="input-group">
+                        <label>Teacher Name</label>
+                        <input type="text" id="normalTeacher" placeholder="e.g., Prof. Johnson">
+                    </div>
+                    <div class="input-group">
+                        <label>Classes per Week</label>
+                        <input type="number" id="normalClasses" min="1" max="10" value="3" placeholder="e.g., 3">
+                        <small style="color: #666;">How many classes per week for this subject</small>
+                    </div>
+                    <button class="btn" onclick="addSubject('normal')">Add Normal Subject</button>
+                    <ul class="subject-list" id="normalList"></ul>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="nextStep(2)">Previous</button>
+                    <button class="btn" onclick="nextStep(4)">Next: Select Week</button>
+                </div>
+            </div>
+
+            <div id="step4-content" class="step-content" style="display: none;">
+                <div class="info-box">
+                    <strong>Step 4:</strong> Select the academic week for this timetable
+                </div>
+                <div class="input-group">
+                    <label>Start Date of Week</label>
+                    <input type="date" id="weekStart">
+                </div>
+                <div class="input-group">
+                    <label>End Date of Week</label>
+                    <input type="date" id="weekEnd">
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="nextStep(3)">Previous</button>
+                    <button class="btn" onclick="nextStep(5)">Next: Generate Timetable</button>
+                </div>
+            </div>
+
+            <div id="step5-content" class="step-content" style="display: none;">
+                <div class="info-box">
+                    <strong>Step 5:</strong> Generate the timetable using AI-Powered Smart Algorithm
+                    <span class="ai-badge">GEMINI AI</span>
+                </div>
+                
+                <div class="subject-section neon-border">
+                    <h3>AI Configuration</h3>
+                    <div class="input-group">
+                        <label>Gemini API Key</label>
+                        <input type="password" id="geminiApiKey" placeholder="Enter your Gemini API key (optional)">
+                        <small style="color: var(--text-secondary);">Get free API key from https://ai.google.dev</small>
+                    </div>
+                    <div class="input-group">
+                        <label>
+                            <input type="checkbox" id="useGeminiAI" onchange="toggleGeminiOptions()"> 
+                            Use Gemini AI for intelligent scheduling
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3>Scheduling Options</h3>
+                    <div class="input-group">
+                        <label>
+                            <input type="checkbox" id="avoidBackToBack" checked> 
+                            Avoid back-to-back classes for same teacher
+                        </label>
+                    </div>
+                    <div class="input-group">
+                        <label>
+                            <input type="checkbox" id="balanceLoad" checked> 
+                            Balance workload across days
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="generateTimetable()">
+                    <span id="generateBtnText">Generate Smart Timetable</span>
+                </button>
+                
+                <div id="loadingMessage" style="display: none; text-align: center; margin: 20px 0;">
+                    <p style="color: #667eea; font-size: 18px;">Smart algorithm working...</p>
+                </div>
+                
+                <div id="generatedTimetable" style="display: none;">
+                    <h3 style="margin-top: 30px; color: #667eea;">Generated Timetable</h3>
+                    <div class="timetable" id="timetableContainer"></div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="nextStep(4)">Previous</button>
+                        <button class="btn" onclick="nextStep(6)">Next: Release Timetable</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step6-content" class="step-content" style="display: none;">
+                <div class="success-message">
+                    <strong>Timetable Generated Successfully!</strong><br>
+                    Review the timetable below and release it for students to view.
+                </div>
+                
+                <div class="timetable" id="finalTimetableContainer"></div>
+                
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="nextStep(5)">Previous</button>
+                    <button class="btn btn-success" onclick="releaseTimetable()">Release to Students</button>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <div id="student" class="page">
+            <h2>Student Timetable View</h2>
+            
+            <div class="input-group">
+                <label>Select Your Department</label>
+                <select id="studentDepartment" onchange="loadStudentTimetable()">
+                    <option value="">-- Choose Department --</option>
+                    <option value="CSE">Computer Science & Engineering</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="ECE">Electronics & Communication</option>
+                    <option value="EEE">Electrical & Electronics</option>
+                    <option value="MECH">Mechanical Engineering</option>
+                    <option value="CIVIL">Civil Engineering</option>
+                </select>
+            </div>
+
+            <div id="studentTimetableView"></div>
+            
+            <div class="button-group" id="studentActions" style="display: none;">
+                <button class="btn" onclick="window.print()">Print Timetable</button>
+                <button class="btn btn-secondary" onclick="downloadTimetable()">Download as Image</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/timetable.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
